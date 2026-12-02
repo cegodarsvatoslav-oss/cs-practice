@@ -53,7 +53,7 @@ plt.xlabel("Подготовка, часы")
 plt.ylabel("Баллы")
 plt.show()
 
-"""
+
 fig, axes = plt.subplots(1, 2, figsize=(12, 4))
 
 
@@ -76,6 +76,6 @@ fig.suptitle("Данные студенческого кампуса")
 fig.tight_layout
 
 plt.show()
-"""
+
 
 
