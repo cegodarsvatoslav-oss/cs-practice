@@ -134,6 +134,15 @@ def make_charts(movies):
     fig.savefig(CHARTS / "by_genre.png", dpi=160, bbox_inches="tight")
     plt.close(fig)
 
+    fees = np.array([m["fees"] for m in movies])
+    fig, ax = plt.subplots()
+    ax.hist(fees, bins=20, edgecolor="white")
+    ax.set_title("Распределение продаж фильмов")
+    ax.set_xlabel("Сборы, $")
+    ax.set_ylabel("Количество фильмов")
+    fig.savefig(CHARTS / "fees_hist.png", dpi=160, bbox_inches="tight")
+    plt.close(fig)
+
 
 def main():
     movies = load_movies()
