@@ -2,6 +2,8 @@ import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 
+import numpy as np
+
 from load_data import PROJECT_ROOT, load_movies
 
 ANSWERS = PROJECT_ROOT / "results" / "answers.txt"
@@ -92,12 +94,24 @@ def build_answers(movies):
     return "\n".join(lines) + "\n"
 
 
+def numpy_block(movies):
+    fees = np.array([m["fees"] for m in movies])
+    print("--- NumPy ---")
+    print("Форма массива продаж:", fees.shape)
+    print("Средние и максимальные продажи:", money(fees.mean()), money(fees.max()))
+    print("Фильмов с продажами выше среднего:", len(fees[fees > fees.mean()]))
+    table = np.array([[m["budget"], m["fees"]] for m in movies])
+    print("Форма таблицы (бюджет, сборы):", table.shape)
+    print(table[:3, :2])
+
+
 def main():
     movies = load_movies()
     text = build_answers(movies)
     print(text)
     ANSWERS.parent.mkdir(exist_ok=True)
     ANSWERS.write_text(text, encoding="utf-8")
+    numpy_block(movies)
 
 
 if __name__ == "__main__":
