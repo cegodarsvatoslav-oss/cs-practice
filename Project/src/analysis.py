@@ -143,6 +143,15 @@ def make_charts(movies):
     fig.savefig(CHARTS / "fees_hist.png", dpi=160, bbox_inches="tight")
     plt.close(fig)
 
+    budgets = np.array([m["budget"] for m in movies])
+    fig, ax = plt.subplots()
+    ax.scatter(budgets, fees, alpha=0.6)
+    ax.set_title("Связь бюджета и сборов")
+    ax.set_xlabel("Бюджет, $")
+    ax.set_ylabel("Сборы, $")
+    fig.savefig(CHARTS / "budget_vs_fees.png", dpi=160, bbox_inches="tight")
+    plt.close(fig)
+
 
 def main():
     movies = load_movies()
