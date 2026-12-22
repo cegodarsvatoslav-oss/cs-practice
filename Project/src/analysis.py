@@ -2,11 +2,16 @@ import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 import numpy as np
 
 from load_data import PROJECT_ROOT, load_movies
 
 ANSWERS = PROJECT_ROOT / "results" / "answers.txt"
+CHARTS = PROJECT_ROOT / "charts"
 GENRE_A, GENRE_B = "драма", "комедия"
 
 
@@ -105,6 +110,19 @@ def numpy_block(movies):
     print(table[:3, :2])
 
 
+def make_charts(movies):
+    CHARTS.mkdir(exist_ok=True)
+
+    by_year = fees_by_year(movies)
+    fig, ax = plt.subplots()
+    ax.plot(list(by_year), list(by_year.values()))
+    ax.set_title("Продажи фильмов по годам выпуска")
+    ax.set_xlabel("Год выпуска")
+    ax.set_ylabel("Сборы, $")
+    fig.savefig(CHARTS / "by_year.png", dpi=160, bbox_inches="tight")
+    plt.close(fig)
+
+
 def main():
     movies = load_movies()
     text = build_answers(movies)
@@ -112,6 +130,7 @@ def main():
     ANSWERS.parent.mkdir(exist_ok=True)
     ANSWERS.write_text(text, encoding="utf-8")
     numpy_block(movies)
+    make_charts(movies)
 
 
 if __name__ == "__main__":
