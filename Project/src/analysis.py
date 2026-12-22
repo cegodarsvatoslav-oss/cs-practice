@@ -122,6 +122,18 @@ def make_charts(movies):
     fig.savefig(CHARTS / "by_year.png", dpi=160, bbox_inches="tight")
     plt.close(fig)
 
+    totals = fees_by_genre(movies)
+    top = sorted(totals, key=totals.get, reverse=True)[:8]
+    fig, ax = plt.subplots()
+    ax.bar(top, [totals[g] for g in top])
+    ax.set_title("Продажи по жанрам (топ-8)")
+    ax.set_xlabel("Жанр")
+    ax.set_ylabel("Сборы, $")
+    ax.set_ylim(bottom=0)
+    ax.tick_params(axis="x", labelrotation=30)
+    fig.savefig(CHARTS / "by_genre.png", dpi=160, bbox_inches="tight")
+    plt.close(fig)
+
 
 def main():
     movies = load_movies()
